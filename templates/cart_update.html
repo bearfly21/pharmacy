@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cart update</title>
+</head>
+<body>
+<h1>Изменить количество</h1>
+<form method="POST">
+  {% csrf_token %}
+  <input type="number" name="quantity" value="{{ item.quantity }}">
+  <button type="submit">Сохранить</button>
+</form>
+<a href="{% url 'cart_list' %}">Назад</a>
+</body>
+</html>

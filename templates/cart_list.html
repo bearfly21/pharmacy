@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cart list</title>
+</head>
+<body>
+<h1>Ваша корзина</h1>
+<ul>
+  {% for item in items %}
+    <li>{{ item.product.name }} — {{ item.quantity }}
+      <a href="{% url 'cart_update' item.pk %}">Изменить</a> |
+      <a href="{% url 'cart_delete' item.pk %}">Удалить</a>
+    </li>
+  {% endfor %}
+</ul>
+<a href="{% url 'order_create' %}">Оформить заказ</a>
+</body>
+</html>

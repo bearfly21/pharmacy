@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cart delete</title>
+</head>
+<body>
+<h1>Удалить {{ item.product.name }} из корзины?</h1>
+<form method="POST">
+  {% csrf_token %}
+  <button type="submit">Удалить</button>
+</form>
+<a href="{% url 'cart_list' %}">Отмена</a>
+</body>
+</html>

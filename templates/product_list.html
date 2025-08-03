@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>product list</title>
+</head>
+<body>
+<h1>Список продуктов</h1>
+<ul>
+  {% for product in products %}
+    {{product.name}}
+    {{product.description}}
+    {{product.category}}
+    {{product.price}}
+    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-48 object-cover rounded-t-2xl">
+  {% endfor %}
+</ul>
+</body>
+</html>
